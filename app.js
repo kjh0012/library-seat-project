@@ -18,7 +18,7 @@ async function loadLibraryData(keyword = "") {
   resultEl.innerHTML = "";
 
   try {
-    const url = `http://localhost:3000/api/library?keyword=${encodeURIComponent(keyword)}`;
+    const url = `https://library-api-35jf.onrender.com=${encodeURIComponent(keyword)}`;
     const response = await fetch(url);
 
     if (!response.ok) {
