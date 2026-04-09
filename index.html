@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공공도서관 열람실 실시간 현황</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">PUBLIC LIBRARY LIVE DATA</p>
+      <h1>공공도서관 열람실 실시간 현황</h1>
+      <p class="sub-text">공공데이터포털 + 기상청 초단기예보 기반 통합 조회 서비스</p>
+    </header>
+
+    <section class="top-panel">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="도서관명 / 지역명 / 열람실명 검색" />
+        <button id="searchBtn">검색</button>
+        <button id="resetBtn" class="secondary-btn">전체보기</button>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-chip active" data-filter="all">전체보기</button>
+        <button class="filter-chip" data-filter="recommended">추천순</button>
+        <button class="filter-chip" data-filter="nearby">가까운 도서관</button>
+        <button class="filter-chip" data-filter="manySeats">잔여좌석 많은 곳</button>
+        <button class="filter-chip" data-filter="openNow">현재 운영중</button>
+        <button class="filter-chip" data-filter="laptop">노트북석</button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>조회 결과</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>전체 좌석</span>
+          <strong id="totalSeats">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>사용 좌석</span>
+          <strong id="usedSeats">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>잔여 좌석</span>
+          <strong id="remainSeats">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status">데이터를 불러오는 중...</div>
+    <section id="result" class="card-wrap"></section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
