@@ -6,10 +6,10 @@ const app = express();
 const PORT = 3000;
 
 // 공공도서관 API 키
-const LIBRARY_API_KEY = process.env.LIBRARY_API_KEY;
+const LIBRARY_API_KEY = "0107a12f1897125317e8c63a6d3fa6559a3582535a934aa6a676b03ba7042f92";
 
 // 기상청 초단기예보 API 키
-const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
+const WEATHER_API_KEY = "0107a12f1897125317e8c63a6d3fa6559a3582535a934aa6a676b03ba7042f92";
 
 console.log("LIBRARY_API_KEY exists:", !!LIBRARY_API_KEY);
 console.log("WEATHER_API_KEY exists:", !!WEATHER_API_KEY);
