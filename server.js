@@ -263,10 +263,13 @@ app.get("/api/library", async (req, res) => {
     const base = "https://apis.data.go.kr/B551982/plr_v2";
 
     const readingRoomUrl =
-      `${base}/rlt_rdrm_info_v2?serviceKey=${LIBRARY_API_KEY}&pageNo=${pageNo}&numOfRows=${numOfRows}&type=json`;
+  `${base}/rlt_rdrm_info_v2?serviceKey=${LIBRARY_API_KEY}&pageNo=${pageNo}&numOfRows=${numOfRows}&type=json`;
 
-    const libraryInfoUrl =
-      `${base}/info_v2?serviceKey=${LIBRARY_API_KEY}&pageNo=1&numOfRows=300&type=json`;
+const libraryInfoUrl =
+  `${base}/info_v2?serviceKey=${LIBRARY_API_KEY}&pageNo=1&numOfRows=300&type=json`;
+
+console.log("readingRoomUrl:", readingRoomUrl);
+console.log("libraryInfoUrl:", libraryInfoUrl);
 
     const [readingRoomResponse, libraryInfoResponse] = await Promise.all([
       axios.get(readingRoomUrl),
@@ -433,19 +436,33 @@ console.log("광교홍재도서관 데이터:", soraeItems);
       items: mergedItems
     });
   } catch (error) {
-    console.error("서버 에러:", error.message);
+  console.error("===== /api/library 서버 에러 시작 =====");
+  console.error("에러 메시지:", error.message);
 
-    if (error.response) {
-      console.error("상태코드:", error.response.status);
-      console.error("응답 데이터:", error.response.data);
-    }
-
-    res.status(500).json({
-      success: false,
-      message: "데이터를 불러오지 못했습니다.",
-      error: error.message
-    });
+  if (error.code) {
+    console.error("에러 코드:", error.code);
   }
+
+  if (error.config) {
+    console.error("요청 URL:", error.config.url);
+    console.error("요청 params:", error.config.params);
+  }
+
+  if (error.response) {
+    console.error("응답 상태코드:", error.response.status);
+    console.error("응답 데이터:", JSON.stringify(error.response.data, null, 2));
+  } else {
+    console.error("error.response 없음");
+  }
+
+  console.error("===== /api/library 서버 에러 끝 =====");
+
+  res.status(500).json({
+    success: false,
+    message: "데이터를 불러오지 못했습니다.",
+    error: error.message
+  });
+}
 });
 
 app.listen(PORT, () => {
