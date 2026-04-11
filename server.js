@@ -9,7 +9,7 @@ const PORT = 3000;
 const LIBRARY_API_KEY = process.env.LIBRARY_API_KEY;
 
 // 기상청 초단기예보 API 키
-const WEATHER_API_KEY = process.env.LIBRARY_API_KEY;
+const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
 
 console.log("LIBRARY_API_KEY exists:", !!LIBRARY_API_KEY);
 console.log("WEATHER_API_KEY exists:", !!WEATHER_API_KEY);
